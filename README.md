@@ -1,20 +1,82 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Arovexx Tax Service
 
-# Run and deploy your AI Studio app
+A modern, responsive website for a tax and financial services business, designed to help visitors explore services, understand available solutions, and connect with the business.
 
-This contains everything you need to run your app locally.
+## Live Website
 
-View your app in AI Studio: https://ai.studio/apps/864cd686-b45c-4d91-8fc6-9fbf3ba1fc11
+[Visit Arovexx Tax Service](YOUR_DEPLOYED_WEBSITE_URL)
 
-## Run Locally
+## Features
 
-**Prerequisites:**  Node.js
+- Responsive website layout
+- Modern homepage and navigation
+- Services listing and detailed service views
+- About and contact pages
+- Testimonials section
+- FAQ and resources sections
+- Consultation enquiry modal
+- WhatsApp contact integration
+- Privacy policy modal
 
+## Technologies Used
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- React
+- TypeScript
+- Vite
+- CSS
+
+## Project Structure
+
+```text
+src/
+├── components/
+├── data/
+├── hooks/
+├── pages/
+├── utils/
+├── App.tsx
+├── index.css
+└── main.tsx
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Mohamed-Salih-3/arovexx-tax-service.git
+   ```
+
+2. Navigate to the project:
+
+   ```bash
+   cd aro vexx-tax-service
+   ```
+
+   Replace the space above with `arovexx-tax-service` when running the command.
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Configure the environment variables required by the project using your authorized configuration.
+
+5. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+## Note
+
+This repository documents my work and involvement in the Arovexx Tax Service website project.
+
