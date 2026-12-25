@@ -1,0 +1,7 @@
+{
+  "name": "Arovexx Tax Service",
+  "description": "Modern, reliable accounting, taxation, company registration, and compliance services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

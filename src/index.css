@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --ease-out-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #1e293b;
+    background-color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Soft subtle backdrop patterns */
+.bg-grid-pattern {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(15, 39, 68, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 39, 68, 0.04) 1px, transparent 1px);
+}
+
+/* Smooth Entrance Animation Keyframes */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes cardEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Animation utility helper classes */
+.anim-fade-in-down {
+  animation: fadeInDown 0.6s var(--ease-out-premium) both;
+}
+
+.anim-fade-in-up {
+  animation: fadeInUp 0.65s var(--ease-out-premium) both;
+}
+
+.anim-slide-in-right {
+  animation: slideInRight 0.75s var(--ease-out-premium) both;
+}
+
+.anim-scale-fade-in {
+  animation: scaleFadeIn 0.6s var(--ease-out-premium) both;
+}
+
+.anim-card-entrance {
+  animation: cardEntrance 0.65s var(--ease-out-premium) both;
+}
+
+/* Hero Background Video */
+.hero-background-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+/* Continuous Right-to-Left Scrolling Announcement Marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-scroll {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 38s linear infinite;
+}
+
+.animate-marquee-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   Animated Navigation Menu Effect (Inspired by Uiverse.io by gohar_7145)
+   ========================================================================== */
+.arovexx-nav-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  background-color: rgba(248, 250, 252, 0.92);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  padding: 3px;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.arovexx-nav-wrapper:hover {
+  border-color: rgba(228, 174, 11, 0.35);
+  box-shadow: 0 2px 10px -1px rgba(228, 174, 11, 0.15);
+}
+
+.arovexx-nav-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  border-radius: 9999px;
+  z-index: 5;
+}
+
+.arovexx-nav-rect {
+  fill: none;
+  stroke: #e4ae0b;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-dasharray 0.45s cubic-bezier(0.4, 0, 0.2, 1), 
+              stroke-dashoffset 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+              stroke 0.3s ease;
+  filter: drop-shadow(0 0 3px rgba(228, 174, 11, 0.55));
+}
+
+.arovexx-nav-rect.idle {
+  stroke-dashoffset: 5;
+  stroke-dasharray: 0 0 10 40 10 40;
+}
+
+.arovexx-nav-btn {
+  position: relative;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1.15rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  border-radius: 9999px;
+  color: #475569;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.25s ease;
+}
+
+.arovexx-nav-btn:hover {
+  color: #0f172a;
+  background-color: rgba(254, 243, 199, 0.45);
+}
+
+.arovexx-nav-btn.active {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.arovexx-nav-btn.active:hover {
+  color: #1e40af;
+}
+
+/* Pure CSS sibling selectors for hover state */
+.arovexx-nav-wrapper:not([data-hovered-index]) .arovexx-nav-btn:nth-child(1):hover ~ svg .arovexx-nav-rect {
+  stroke-dashoffset: 0;
+  stroke-dasharray: 0 1.5 6.5 77.5 6.5 8;
+  transition: 0.45s !important;
+}
+
+.arovexx-nav-wrapper:not([data-hovered-index]) .arovexx-nav-btn:nth-child(2):hover ~ svg .arovexx-nav-rect {
+  stroke-dashoffset: 0;
+  stroke-dasharray: 0 9.5 7.5 58.5 7.5 17;
+  transition: 0.45s !important;
+}
+
+.arovexx-nav-wrapper:not([data-hovered-index]) .arovexx-nav-btn:nth-child(3):hover ~ svg .arovexx-nav-rect {
+  stroke-dashoffset: 0;
+  stroke-dasharray: 0 18.5 7.5 40.5 7.5 26;
+  transition: 0.45s !important;
+}
+
+.arovexx-nav-wrapper:not([data-hovered-index]) .arovexx-nav-btn:nth-child(4):hover ~ svg .arovexx-nav-rect {
+  stroke-dashoffset: 0;
+  stroke-dasharray: 0 27.5 8 21.5 8 35;
+  transition: 0.45s !important;
+}
+
+.arovexx-nav-wrapper:not([data-hovered-index]) .arovexx-nav-btn:nth-child(5):hover ~ svg .arovexx-nav-rect {
+  stroke-dashoffset: 0;
+  stroke-dasharray: 0 36.5 6.5 6.5 6.5 44;
+  transition: 0.45s !important;
+}
+
+
+/* Responsive reduction of horizontal motion on small mobile screens */
+@media (max-width: 640px) {
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Respect user's operating system preferences for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .anim-fade-in-down,
+  .anim-fade-in-up,
+  .anim-slide-in-right,
+  .anim-scale-fade-in,
+  .anim-card-entrance {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .animate-marquee-scroll {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+
+
